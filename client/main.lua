@@ -24,6 +24,7 @@ local function playerRow(player)
         row.value = function()
             return label(incoming and 'request' or player.name and 'online' or 'offline')
         end
+        row.submenu = true
         row.select = function()
             ---@type MenuRow[]
             local choices = {}
@@ -53,6 +54,7 @@ RegisterCommand('friends', function()
             end
         end
         rows[#rows + 1] = {
+            submenu = #available > 0,
             label = label(#available > 0 and 'add' or 'empty'),
             select = function()
                 if #available > 0 then ui.openMenu({ title = label('add'), rows = available }) end
